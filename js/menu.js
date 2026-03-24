@@ -33,9 +33,10 @@ const MenuScreen = (function () {
      * Start background music
      */
     function _startMusic() {
-        if (_musicStarted) return;
-        _musicStarted = true;
-        AudioManager.load('main-menu', 'assets/audios/main-menu.mp3', true);
+        if (!_musicStarted) {
+            AudioManager.load('main-menu', 'assets/audios/main-menu.mp3', true);
+            _musicStarted = true;
+        }
         AudioManager.play('main-menu');
     }
 
