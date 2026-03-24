@@ -1,0 +1,73 @@
+/* ============================================
+   CSS CUSTOM PROPERTIES - THEME
+   Gold / Amber / Cosmic aesthetic
+   ============================================ */
+
+:root {
+    /* === Primary Palette === */
+    --color-bg: #000000;
+    --color-bg-deep: #050505;
+    --color-bg-subtle: #0a0a0a;
+
+    /* Gold spectrum */
+    --gold-100: #fff8e1;
+    --gold-200: #ffecb3;
+    --gold-300: #ffe082;
+    --gold-400: #ffd54f;
+    --gold-500: #ffc107;
+    --gold-600: #e5a100;
+    --gold-700: #c88600;
+    --gold-800: #a86e00;
+    --gold-900: #7a4f00;
+
+    /* Amber / Fire */
+    --amber-400: #ff9800;
+    --amber-500: #f57c00;
+    --amber-600: #e65100;
+    --amber-glow: rgba(255, 152, 0, 0.4);
+
+    /* === Semantic Colors === */
+    --color-primary: var(--gold-500);
+    --color-primary-light: var(--gold-300);
+    --color-primary-dark: var(--gold-800);
+    --color-accent: var(--amber-400);
+    --color-text: var(--gold-100);
+    --color-text-dim: var(--gold-900);
+
+    /* === Glow Effects === */
+    --glow-gold: 0 0 20px rgba(255, 193, 7, 0.5), 0 0 60px rgba(255, 193, 7, 0.2);
+    --glow-gold-strong: 0 0 30px rgba(255, 193, 7, 0.7), 0 0 80px rgba(255, 152, 0, 0.4), 0 0 120px rgba(255, 152, 0, 0.15);
+    --glow-gold-subtle: 0 0 10px rgba(255, 193, 7, 0.25);
+    --glow-text: 0 0 8px rgba(255, 193, 7, 0.6), 0 0 20px rgba(255, 152, 0, 0.3);
+
+    /* === Gradients === */
+    --gradient-gold: linear-gradient(135deg, var(--gold-600), var(--gold-400), var(--gold-600));
+    --gradient-gold-radial: radial-gradient(circle, var(--gold-400), var(--gold-700));
+    --gradient-bg-vignette: radial-gradient(ellipse at center, rgba(20, 15, 5, 0.3) 0%, rgba(0, 0, 0, 0.95) 70%);
+
+    /* === Typography === */
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+
+    /* === Spacing (mobile first) === */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+
+    /* === Transitions === */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+    --transition-fast: 200ms var(--ease-out-expo);
+    --transition-normal: 400ms var(--ease-out-expo);
+    --transition-slow: 800ms var(--ease-out-expo);
+
+    /* === Safe areas (Capacitor) === */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+}

@@ -1,0 +1,98 @@
+/* ============================================
+   ANIMATIONS - All keyframes
+   ============================================ */
+
+/* --- Loading ring rotation --- */
+@keyframes ring-spin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes ring-spin-reverse {
+    0%   { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* --- Pulse glow on logo --- */
+@keyframes logo-pulse {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 193, 7, 0.4)); }
+    50%      { filter: drop-shadow(0 0 35px rgba(255, 193, 7, 0.8)) drop-shadow(0 0 60px rgba(255, 152, 0, 0.3)); }
+}
+
+/* --- Loading complete flash --- */
+@keyframes load-complete-flash {
+    0%   { opacity: 0; transform: scale(0.8); }
+    50%  { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0; transform: scale(1.2); }
+}
+
+/* --- Fade in up --- */
+@keyframes fade-in-up {
+    0%   { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Fade in scale --- */
+@keyframes fade-in-scale {
+    0%   { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Start button blink --- */
+@keyframes start-blink {
+    0%, 100% { opacity: 1; text-shadow: var(--glow-text); }
+    50%      { opacity: 0.3; text-shadow: none; }
+}
+
+/* --- Start button border sweep --- */
+@keyframes border-sweep {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* --- Floating particles --- */
+@keyframes particle-float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10%      { opacity: 1; }
+    90%      { opacity: 1; }
+    100%     { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+}
+
+/* --- Menu logo hover glow --- */
+@keyframes menu-glow-pulse {
+    0%, 100% { box-shadow: var(--glow-gold); opacity: 0.5; }
+    50%      { box-shadow: var(--glow-gold-strong); opacity: 0.8; }
+}
+
+/* --- Percent counter --- */
+@keyframes percent-glow {
+    0%, 100% { text-shadow: 0 0 5px rgba(255, 193, 7, 0.3); }
+    50%      { text-shadow: 0 0 15px rgba(255, 193, 7, 0.7); }
+}
+
+/* --- New game button slide in --- */
+@keyframes slide-in-up {
+    0%   { opacity: 0; transform: translateY(20px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Particle drift for menu bg --- */
+@keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+    20%  { opacity: 0.8; }
+    80%  { opacity: 0.8; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+}
+
+/* --- Progress ring dash --- */
+@keyframes progress-dash {
+    0%   { stroke-dashoffset: 880; }
+    100% { stroke-dashoffset: 0; }
+}
+
+/* --- Shimmer for loading ring segments --- */
+@keyframes shimmer {
+    0%   { filter: brightness(1) drop-shadow(0 0 4px rgba(255,193,7,0.3)); }
+    50%  { filter: brightness(1.5) drop-shadow(0 0 12px rgba(255,193,7,0.7)); }
+    100% { filter: brightness(1) drop-shadow(0 0 4px rgba(255,193,7,0.3)); }
+}

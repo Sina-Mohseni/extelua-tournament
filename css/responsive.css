@@ -1,0 +1,128 @@
+/* ============================================
+   RESPONSIVE - All breakpoints
+   Mobile first (base = small portrait phone)
+   ============================================ */
+
+/* --- Small phones landscape --- */
+@media (orientation: landscape) and (max-height: 500px) {
+    .loading-container {
+        width: min(40vh, 200px);
+        height: min(40vh, 200px);
+    }
+
+    .loading-percent {
+        bottom: -30px;
+        font-size: 0.8rem;
+    }
+
+    .menu-container {
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--space-xl);
+    }
+
+    .menu-logo-wrapper {
+        width: min(35vh, 180px);
+        height: min(35vh, 180px);
+    }
+
+    .menu-actions {
+        justify-content: center;
+    }
+
+    .volume-control {
+        bottom: auto;
+        top: calc(var(--space-md) + var(--safe-top));
+        right: calc(var(--space-md) + var(--safe-right));
+        flex-direction: row;
+    }
+
+    .volume-slider-wrapper {
+        flex-direction: row;
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .volume-slider {
+        writing-mode: horizontal-tb;
+        direction: ltr;
+        width: 100px;
+        height: 4px;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+        margin-left: 0;
+        margin-top: -7px;
+    }
+}
+
+/* --- Tablets portrait (min 600px) --- */
+@media (min-width: 600px) and (orientation: portrait) {
+    .loading-container {
+        width: min(50vw, 350px);
+        height: min(50vw, 350px);
+    }
+
+    .menu-logo-wrapper {
+        width: min(40vw, 320px);
+        height: min(40vw, 320px);
+    }
+
+    .btn-start {
+        font-size: 2rem;
+        padding: var(--space-lg) var(--space-2xl);
+    }
+
+    .btn-new-game {
+        font-size: 1.4rem;
+        padding: var(--space-lg) var(--space-2xl);
+    }
+}
+
+/* --- Tablets landscape --- */
+@media (min-width: 900px) and (orientation: landscape) {
+    .loading-container {
+        width: min(35vh, 380px);
+        height: min(35vh, 380px);
+    }
+
+    .menu-logo-wrapper {
+        width: min(30vh, 300px);
+        height: min(30vh, 300px);
+    }
+}
+
+/* --- Desktop large --- */
+@media (min-width: 1200px) {
+    .loading-container {
+        width: 350px;
+        height: 350px;
+    }
+
+    .menu-logo-wrapper {
+        width: 300px;
+        height: 300px;
+    }
+
+    .btn-start {
+        font-size: 2.2rem;
+    }
+
+    .btn-new-game {
+        font-size: 1.5rem;
+    }
+
+    .volume-btn:hover {
+        background: rgba(255, 193, 7, 0.15);
+        border-color: rgba(255, 193, 7, 0.4);
+        box-shadow: var(--glow-gold-subtle);
+    }
+
+    .btn-start:hover {
+        transform: scale(1.03);
+    }
+
+    .btn-new-game:hover {
+        box-shadow: var(--glow-gold);
+        transform: scale(1.03);
+    }
+}

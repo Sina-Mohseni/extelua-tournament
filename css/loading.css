@@ -1,0 +1,138 @@
+/* ============================================
+   LOADING SCREEN
+   ============================================ */
+
+#screen-loading {
+    background: var(--color-bg);
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.loading-container {
+    position: relative;
+    width: min(75vw, 75vh, 300px);
+    height: min(75vw, 75vh, 300px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Animated rings --- */
+.loading-ring-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+}
+
+.ring-outer {
+    width: 100%;
+    height: 100%;
+    border-top-color: var(--gold-400);
+    border-right-color: var(--gold-600);
+    animation: ring-spin 3s linear infinite, shimmer 2s ease-in-out infinite;
+}
+
+.ring-middle {
+    width: 88%;
+    height: 88%;
+    border-bottom-color: var(--amber-400);
+    border-left-color: var(--gold-500);
+    animation: ring-spin-reverse 2.5s linear infinite, shimmer 2.5s ease-in-out infinite 0.5s;
+}
+
+.ring-inner {
+    width: 76%;
+    height: 76%;
+    border-top-color: var(--gold-300);
+    border-right-color: var(--amber-500);
+    animation: ring-spin 2s linear infinite, shimmer 3s ease-in-out infinite 1s;
+}
+
+/* --- Logo inside rings --- */
+.loading-logo-wrapper {
+    position: relative;
+    width: 55%;
+    height: 55%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.loading-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: logo-pulse 3s ease-in-out infinite;
+}
+
+/* --- SVG Progress circle --- */
+.progress-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.progress-track {
+    fill: none;
+    stroke: rgba(255, 193, 7, 0.08);
+    stroke-width: 3;
+}
+
+.progress-bar {
+    fill: none;
+    stroke: url(#gold-gradient);
+    stroke: var(--gold-500);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 880;
+    stroke-dashoffset: 880;
+    transition: stroke-dashoffset 100ms linear;
+    filter: drop-shadow(0 0 6px rgba(255, 193, 7, 0.6));
+}
+
+/* --- Percent text --- */
+.loading-percent {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--gold-500);
+    letter-spacing: 3px;
+    animation: percent-glow 2s ease-in-out infinite;
+}
+
+/* --- Particles around loader --- */
+.loading-particles {
+    position: absolute;
+    inset: -20px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.loading-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--gold-400);
+    border-radius: 50%;
+    animation: particle-float var(--duration) linear infinite;
+    animation-delay: var(--delay);
+    left: var(--x);
+    bottom: 0;
+    box-shadow: 0 0 4px var(--gold-500);
+}

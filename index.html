@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <title>EA Game</title>
+
+    <!-- CSS - Variables & Reset first -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/loading.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/volume-control.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="screen-loading" class="screen active">
+        <div class="loading-container">
+            <div class="loading-ring-wrapper">
+                <!-- Outer animated rings -->
+                <div class="loading-ring ring-outer"></div>
+                <div class="loading-ring ring-middle"></div>
+                <div class="loading-ring ring-inner"></div>
+                <!-- Particle dots -->
+                <div class="loading-particles" id="loading-particles"></div>
+                <!-- Logo -->
+                <div class="loading-logo-wrapper">
+                    <img src="assets/images/ealogo.png" alt="EA Logo" class="loading-logo" id="loading-logo">
+                </div>
+            </div>
+            <!-- Progress arc (SVG) -->
+            <svg class="progress-svg" viewBox="0 0 300 300">
+                <circle class="progress-track" cx="150" cy="150" r="140" />
+                <circle class="progress-bar" cx="150" cy="150" r="140" id="progress-bar" />
+            </svg>
+            <!-- Percentage text -->
+            <div class="loading-percent" id="loading-percent">0%</div>
+        </div>
+    </div>
+
+    <!-- ===== MENU SCREEN ===== -->
+    <div id="screen-menu" class="screen">
+        <div class="menu-bg-particles" id="menu-particles"></div>
+        <div class="menu-container">
+            <div class="menu-logo-wrapper">
+                <img src="assets/images/ealogo.png" alt="EA Logo" class="menu-logo">
+                <div class="menu-logo-glow"></div>
+            </div>
+            <div class="menu-actions">
+                <button class="btn-start" id="btn-start">
+                    <span class="btn-start-text">START</span>
+                    <span class="btn-start-border"></span>
+                </button>
+                <button class="btn-new-game hidden" id="btn-new-game">
+                    <span class="btn-new-game-text">NOUVELLE PARTIE</span>
+                    <span class="btn-new-game-border"></span>
+                </button>
+            </div>
+        </div>
+        <!-- Volume control -->
+        <div class="volume-control" id="volume-control">
+            <button class="volume-btn" id="volume-btn" aria-label="Volume">
+                <svg class="volume-icon" id="volume-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <svg class="volume-icon hidden" id="volume-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <line x1="23" y1="9" x2="17" y2="15"/>
+                    <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>
+            </button>
+            <div class="volume-slider-wrapper hidden" id="volume-slider-wrapper">
+                <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+                <div class="volume-value" id="volume-value">70%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS - Modules loaded in order -->
+    <script src="js/indexeddb.js"></script>
+    <script src="js/screen-manager.js"></script>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/volume-control.js"></script>
+    <script src="js/loading.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* ============================================
+   GLOBAL STYLES - App shell
+   ============================================ */
+
+body {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+}
+
+/* === Screen system === */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 600ms var(--ease-out-expo), visibility 0ms 600ms;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    background-color: var(--color-bg);
+    z-index: 1;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 600ms var(--ease-out-expo), visibility 0ms 0ms;
+    z-index: 10;
+}
+
+/* === Utility === */
+.hidden {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}

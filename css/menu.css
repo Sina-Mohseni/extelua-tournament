@@ -1,0 +1,207 @@
+/* ============================================
+   MENU SCREEN
+   ============================================ */
+
+#screen-menu {
+    background: var(--color-bg);
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Background particles --- */
+.menu-bg-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.menu-particle {
+    position: absolute;
+    width: var(--size, 2px);
+    height: var(--size, 2px);
+    background: var(--gold-500);
+    border-radius: 50%;
+    opacity: 0;
+    animation: drift var(--dur, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    left: var(--x, 50%);
+    top: var(--y, 100%);
+    box-shadow: 0 0 var(--size, 2px) var(--gold-400);
+}
+
+/* --- Menu container --- */
+.menu-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    width: 100%;
+    padding: var(--space-lg);
+}
+
+/* --- Logo --- */
+.menu-logo-wrapper {
+    position: relative;
+    width: min(55vw, 45vh, 260px);
+    height: min(55vw, 45vh, 260px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fade-in-scale 1s var(--ease-out-expo) both;
+}
+
+.menu-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 20px rgba(255, 193, 7, 0.5));
+}
+
+.menu-logo-glow {
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.12) 0%, transparent 70%);
+    animation: menu-glow-pulse 4s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* --- Actions area --- */
+.menu-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 80px;
+    animation: fade-in-up 0.8s var(--ease-out-expo) 0.4s both;
+}
+
+/* --- START button --- */
+.btn-start {
+    position: relative;
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: var(--gold-400);
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform var(--transition-fast);
+}
+
+.btn-start:active {
+    transform: scale(0.95);
+}
+
+.btn-start-text {
+    position: relative;
+    z-index: 1;
+    animation: start-blink 2s ease-in-out infinite;
+}
+
+.btn-start-border {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--gold-600);
+    border-radius: 4px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.btn-start-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+    background-size: 200% 100%;
+    animation: border-sweep 3s linear infinite;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    padding: 1.5px;
+}
+
+/* --- Fade out start --- */
+.btn-start.fade-out {
+    animation: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+    transition: opacity 400ms, transform 400ms;
+    pointer-events: none;
+}
+
+.btn-start.fade-out .btn-start-text {
+    animation: none;
+}
+
+/* --- NEW GAME button --- */
+.btn-new-game {
+    position: relative;
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--color-bg);
+    background: var(--gradient-gold);
+    border-radius: 6px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: var(--glow-gold-subtle);
+}
+
+.btn-new-game:active {
+    transform: scale(0.95);
+}
+
+.btn-new-game:not(.hidden) {
+    animation: slide-in-up 0.6s var(--ease-out-expo) both;
+}
+
+.btn-new-game-text {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-new-game-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--gold-300);
+    border-radius: 6px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.btn-new-game::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.15) 50%,
+        transparent 60%
+    );
+    transform: translateX(-100%);
+    transition: none;
+    animation: none;
+}
+
+.btn-new-game:hover::after,
+.btn-new-game:focus::after {
+    animation: border-sweep 1.5s linear;
+}
